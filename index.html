@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mabruk alfa mabruk cinta🌸💐💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600;700&family=Sacramento&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --bg-pink: #fdf2f5;
+            --pastel-pink: #fce4ec;
+            --dusty-rose: #e8a5b8;
+            --deep-berry: #9e3b5a;
+            --white: #ffffff;
+            --text-dark: #4a2e35;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-pink);
+            font-family: 'Quicksand', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        #bg-music { display: none; }
+
+        /* --- ENVELOPE OVERLAY --- */
+        #envelope-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(253, 242, 245, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s ease;
+        }
+
+        .envelope-container {
+            position: relative;
+            width: 380px;
+            max-width: 90vw;
+            cursor: pointer;
+            text-align: center;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .envelope-container img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(158, 59, 90, 0.2);
+            border: 4px solid var(--pastel-pink);
+        }
+
+        .envelope-hint {
+            margin-top: 20px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            color: var(--deep-berry);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* --- MAIN CONTENT --- */
+        #main-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero-section {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-section video {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(253, 242, 245, 0.3), rgba(158, 59, 90, 0.4));
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            color: var(--white);
+            text-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3.5rem, 8vw, 6rem);
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* --- LETTER & SIDE PHOTOS --- */
+        .letter-section {
+            min-height: 100vh;
+            padding: 80px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--bg-pink), var(--pastel-pink));
+        }
+
+        .letter-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1200px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .side-frame {
+            position: relative;
+            width: 280px;
+            height: 340px;
+            padding: 25px;
+            background-image: url('pink.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(158, 59, 90, 0.15);
+            border-radius: 20px;
+        }
+
+        .side-frame img {
+            width: 75%;
+            height: 70%;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .love-letter {
+            position: relative;
+            width: 550px;
+            max-width: 100%;
+            min-height: 600px;
+            background-image: url('download (2).jfif');
+            background-size: cover;
+            background-position: center;
+            padding: 60px 45px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(158, 59, 90, 0.2);
+            border: 3px solid var(--dusty-rose);
+        }
+
+        .love-letter h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: var(--deep-berry);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .love-letter .letter-body {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            white-space: pre-line;
+            font-weight: 600;
+        }
+
+        /* --- POLAROID GALLERY --- */
+        .gallery-section {
+            padding: 100px 20px;
+            background-color: var(--bg-pink);
+            text-align: center;
+        }
+
+        .gallery-section h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: var(--deep-berry);
+            margin-bottom: 50px;
+        }
+
+        .polaroid-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .polaroid-card {
+            background: var(--white);
+            padding: 15px 15px 40px 15px;
+            border-radius: 4px;
+            box-shadow: 0 8px 20px rgba(158, 59, 90, 0.12);
+            transition: transform 0.3s ease;
+        }
+
+        .polaroid-card:nth-child(odd) { transform: rotate(-3deg); }
+        .polaroid-card:nth-child(even) { transform: rotate(3deg); }
+        .polaroid-card:hover {
+            transform: scale(1.05) rotate(0deg);
+            z-index: 10;
+        }
+
+        .polaroid-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .polaroid-card p {
+            margin-top: 15px;
+            font-family: 'Sacramento', cursive;
+            font-size: 1.5rem;
+            color: var(--deep-berry);
+            min-height: 1.5rem;
+        }
+
+        /* --- FLOATING EDIT BUTTON --- */
+        .edit-btn-floating {
+            position: fixed;
+            bottom: 25px; right: 25px;
+            background: var(--deep-berry);
+            color: var(--white);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(158, 59, 90, 0.4);
+            z-index: 999;
+        }
+
+        /* --- EDIT MODAL --- */
+        #edit-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.6);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%; max-width: 500px;
+            max-height: 85vh; overflow-y: auto;
+        }
+
+        .modal-content h3 { color: var(--deep-berry); margin-bottom: 20px; }
+        .modal-content label { display: block; margin-top: 15px; font-weight: 600; }
+        .modal-content input, .modal-content textarea {
+            width: 100%; padding: 8px 12px; margin-top: 5px;
+            border: 1px solid var(--dusty-rose); border-radius: 6px;
+        }
+        .modal-actions { margin-top: 25px; display: flex; justify-content: flex-end; gap: 10px; }
+        .modal-actions button { padding: 8px 18px; border-radius: 6px; border: none; font-weight: 600; cursor: pointer; }
+        .btn-save { background: var(--deep-berry); color: white; }
+        .btn-close { background: #ddd; color: #333; }
+    </style>
+</head>
+<body>
+
+    <!-- ELEMEN AUDIO / MUSIK LATAR -->
+    <audio id="bg-music" loop>
+        <source src="backsound.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- AMPLOP PEMBUKA -->
+    <div id="envelope-overlay">
+        <div class="envelope-container" onclick="openEnvelope()">
+            <img src="amplop.jpg" alt="Amplop Surat">
+            <div class="envelope-hint">Klik untuk Membuka Surat Cinta 💌</div>
+        </div>
+    </div>
+
+    <!-- KONTEN UTAMA -->
+    <div id="main-content">
+        
+        <!-- HERO SECTION -->
+        <section class="hero-section">
+            <video autoplay muted loop playsinline>
+                <source src="hero_video.mp4" type="video/mp4">
+            </video>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 id="hero-title">mabruk alfa mabruk cinta🌸</h1>
+                <p id="hero-subtitle">selamatt ulang tahunn sayanggg</p>
+            </div>
+        </section>
+
+        <!-- SURAT CINTA & FOTO -->
+        <section class="letter-section">
+            <div class="letter-wrapper">
+                <div class="side-frame">
+                    <img id="img-side-1" src="foto1.jpeg" alt="Kenangan 1">
+                </div>
+
+                <div class="love-letter">
+                    <h2 id="letter-title">aang ada pesan sedikit buat dede</h2>
+                    <div class="letter-body" id="letter-text">
+makasih cintaa sudaa jadi rumaa
+ternyaman aang di umur baru dede ini
+aang cuman mau nitip 1 hal cintaa, jaga
+diri baik* sayang, jaga kesehatan jagaa
+polaa makan dede, jaga mimpi dede,
+sama jangan lupaa jaga kitaa yaa sayang
+
+semoga allah tambah rezeki, sehat
+selalu semoga allah panjangkan umur
+dede dalam ketaatan, dan dilancarkan
+rezeki dede, sehatkan badan dede dan
+mudahkan semua urusan dede dan bikin
+semua do'a dede di umur 18 ini jadi
+kenyataan. Aang janji temenin dede
+wujudin satu-satu, i love you cinta.
+Jangan takut gagal sayang, jangan
+bandingin hidup dede sama orang lain
+cinta, dede udah hebat sejauh ini
+sayang, aang ada di sini buat tepuk
+tangan pas dede menang, semoga di
+umur baru dede ini jadi umur keberkahan
+buat dede.
+
+Semoga dede jadi anak yang solikhah
+bener sesuai nama dede, jadi
+kebanggaan ortu dede dan jadi istri yang
+baik buat aang, aminnn 🤲❤️
+P.S. I Love You 18.69
+                    </div>
+                </div>
+
+                <div class="side-frame">
+                    <img id="img-side-2" src="foto2.jpeg" alt="Kenangan 2">
+                </div>
+            </div>
+        </section>
+
+        <!-- GALERI POLAROID -->
+        <section class="gallery-section">
+            <h2>moment you and me</h2>
+            <div class="polaroid-grid">
+                <div class="polaroid-card">
+                    <img src="foto1.jpeg" alt="Foto 1">
+                    <p></p>
+                </div>
+                <div class="polaroid-card">
+                    <img src="foto2.jpeg" alt="Foto 2">
+                    <p></p>
+                </div>
+                <div class="polaroid-card">
+                    <img src="foto3.jpeg" alt="Foto 3">
+                    <p></p>
+                </div>
+                <div class="polaroid-card">
+                    <img src="foto4.jpeg" alt="Foto 4">
+                    <p></p>
+                </div>
+                <div class="polaroid-card">
+                    <img src="foto5.jpeg" alt="Foto 5">
+                    <p></p>
+                </div>
+                <div class="polaroid-card">
+                    <img src="foto1.jpeg" alt="Foto 6">
+                    <p></p>
+                </div>
+                <div class="polaroid-card">
+                    <img src="foto2.jpeg" alt="Foto 7">
+                    <p>You & Me</p>
+                </div>
+                <div class="polaroid-card">
+                    <img src="foto3.jpeg" alt="Foto 8">
+                    <p></p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <button class="edit-btn-floating" onclick="openEditModal()">✏️ Edit Teks</button>
+
+    <div id="edit-modal">
+        <div class="modal-content">
+            <h3>Edit Pesan & Judul</h3>
+            <label>Judul Utama:</label>
+            <input type="text" id="input-title" value="mabruk alfa mabruk cinta🌸">
+            <label>Sub Judul:</label>
+            <input type="text" id="input-subtitle" value="selamatt ulang tahunn sayanggg">
+            <label>Isi Surat:</label>
+            <textarea id="input-letter" rows="10">makasih cintaa sudaa jadi rumaa
+ternyaman aang di umur baru dede ini...</textarea>
+            <div class="modal-actions">
+                <button class="btn-close" onclick="closeEditModal()">Batal</button>
+                <button class="btn-save" onclick="saveEdit()">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openEnvelope() {
+            const music = document.getElementById('bg-music');
+            music.play().catch(error => {
+                console.log("Audio play diblokir atau file tidak ditemukan:", error);
+            });
+
+            const overlay = document.getElementById('envelope-overlay');
+            const mainContent = document.getElementById('main-content');
+            
+            confetti({ 
+                particleCount: 100, 
+                spread: 70, 
+                origin: { y: 0.6 }, 
+                colors: ['#e8a5b8', '#9e3b5a', '#fce4ec', '#ffffff'] 
+            });
+
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                mainContent.style.display = 'block';
+                setTimeout(() => { mainContent.style.opacity = '1'; }, 50);
+            }, 1000);
+        }
+
+        function openEditModal() {
+            document.getElementById('input-title').value = document.getElementById('hero-title').innerText;
+            document.getElementById('input-subtitle').value = document.getElementById('hero-subtitle').innerText;
+            document.getElementById('input-letter').value = document.getElementById('letter-text').innerText;
+            document.getElementById('edit-modal').style.display = 'flex';
+        }
+
+        function closeEditModal() { 
+            document.getElementById('edit-modal').style.display = 'none'; 
+        }
+
+        function saveEdit() {
+            document.getElementById('hero-title').innerText = document.getElementById('input-title').value;
+            document.getElementById('hero-subtitle').innerText = document.getElementById('input-subtitle').value;
+            document.getElementById('letter-text').innerText = document.getElementById('input-letter').value;
+            closeEditModal();
+        }
+    </script>
+</body>
+</html>
